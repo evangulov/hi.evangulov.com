@@ -944,7 +944,43 @@ var busy=false;new MutationObserver(function(ms){if(busy)return;busy=true;try{ms
   if(t.textContent.indexOf('₽')>=0)rubAll(t);});}finally{busy=false;}})
   .observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 })();
-</script></head><body><div id="root"></div><noscript><p style="font:20px sans-serif;padding:40px">This site needs JavaScript. Email me: <a href="mailto:evangulov@gmail.com">evangulov@gmail.com</a></p></noscript><script>class DCLogic{constructor(p){this.props=p||{};this.state={}} setState(o){Object.assign(this.state,typeof o==='function'?o(this.state):o);this._r&&this._r()} forceUpdate(){this._r&&this._r()}}
+</script><style id="co-css">
+.brl{position:relative}
+/* the same look as the notes under the figures: dotted underline, solid on hover, a white note with a thin black frame */
+.brl .co{all:unset;cursor:help;color:inherit;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#B4B4AD;transition:text-decoration-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.brl .co:hover,.brl .co:focus-visible,.brl .co.on{color:#121212;text-decoration-color:#121212;text-decoration-style:solid}
+.co-pop{position:absolute;left:0;top:0;z-index:20;width:min(340px,calc(100vw - 32px));box-sizing:border-box;background:#fff;border:1px solid #121212;padding:18px 20px;font-size:15px;line-height:1.5;color:#121212;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .2s,transform .25s cubic-bezier(.16,1,.3,1),visibility .2s}
+.co-pop.on{opacity:1;visibility:visible;transform:none}
+@media(max-width:760px){.co-pop{width:100%;left:0!important}}
+</style><script id="note-hover">(function(){
+var canHover=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+function inside(el,sel){return el&&el.closest&&el.closest(sel);}
+/* company notes */
+function coClose(){var p=document.querySelector('.co-pop.on');if(p)p.classList.remove('on');document.querySelectorAll('.brl .co.on').forEach(function(b){b.classList.remove('on');b.setAttribute('aria-expanded','false');delete b.dataset.hov;});}
+function coOpen(b,hov){var box=b.closest('.brl'),p=box&&box.querySelector('.co-pop');if(!p)return;coClose();
+  p.textContent=b.getAttribute('data-note');var r=b.getBoundingClientRect(),c=box.getBoundingClientRect(),w=Math.min(340,c.width);
+  p.style.left=(window.innerWidth<=760?0:Math.max(0,Math.min(r.left-c.left,c.width-w)))+'px';p.style.top=(r.bottom-c.top+10)+'px';
+  p.classList.add('on');b.classList.add('on');b.setAttribute('aria-expanded','true');if(hov)b.dataset.hov='1';}
+/* figure notes keep their own click logic; hover just presses it */
+var prog=false;function press(n){prog=true;try{n.click();}finally{prog=false;}}
+document.addEventListener('click',function(e){var b=inside(e.target,'.brl .co');
+  if(b){if(b.classList.contains('on')&&!b.dataset.hov)coClose();else if(b.classList.contains('on'))delete b.dataset.hov;else coOpen(b,false);return;}
+  if(!inside(e.target,'.co-pop'))coClose();
+  var n=inside(e.target,'.hwA .num');if(n&&!prog&&n.dataset.hov){delete n.dataset.hov;e.stopPropagation();e.preventDefault();}
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')coClose();});
+if(!canHover)return;
+document.addEventListener('mouseover',function(e){
+  var b=inside(e.target,'.brl .co');if(b&&!b.classList.contains('on'))coOpen(b,true);
+  var n=inside(e.target,'.hwA .num');if(n&&!n.classList.contains('on')){press(n);if(n.classList.contains('on'))n.dataset.hov='1';}
+});
+document.addEventListener('mouseout',function(e){var to=e.relatedTarget;
+  var b=inside(e.target,'.brl .co')||(inside(e.target,'.co-pop')&&document.querySelector('.brl .co.on'));
+  if(b&&b.dataset.hov&&!(to&&(to===b||b.contains(to)||inside(to,'.co-pop'))))coClose();
+  var n=inside(e.target,'.hwA .num')||(inside(e.target,'.hwA .pop')&&e.target.closest('.rs5>div')&&e.target.closest('.rs5>div').querySelector('.num'));
+  if(n&&n.dataset.hov&&n.classList.contains('on')){var cell=n.parentNode;if(!(to&&(to===n||n.contains(to)||(cell.querySelector('.pop')&&cell.querySelector('.pop').contains(to))))){delete n.dataset.hov;press(n);}}
+});
+})();</script></head><body><div id="root"></div><noscript><p style="font:20px sans-serif;padding:40px">This site needs JavaScript. Email me: <a href="mailto:evangulov@gmail.com">evangulov@gmail.com</a></p></noscript><script>class DCLogic{constructor(p){this.props=p||{};this.state={}} setState(o){Object.assign(this.state,typeof o==='function'?o(this.state):o);this._r&&this._r()} forceUpdate(){this._r&&this._r()}}
 const C=[];C[0]={cls:(function(){ 
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { pg: 0 }; }
