@@ -1,2 +1,10 @@
+# hi.evangulov.com must stay out of search results.
+# Every page carries <meta name="robots" content="noindex">, as Google recommends.
+# Pages stay open to crawlers so they can read that tag: a blocked page can still be listed as a bare link.
+# Images and videos can't carry the tag, so they are closed here to keep them out of image and video search.
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /assets/
+Disallow: /*.jpg$
+Disallow: /*.png$
+Disallow: /*.mp4$
